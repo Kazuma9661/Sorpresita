@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sorpresas</title>
+
+<style>
+:root{
+  --gift-width: clamp(140px, 16vw, 240px);
+  --gift-height: clamp(200px, 22vw, 320px);
+
+  --box-top-width: calc(var(--gift-width) * 0.94);
+  --box-top-height: clamp(22px, 3.2vw, 36px);
+
+  --box-bottom-width: calc(var(--gift-width) * 0.85);
+  --box-bottom-height: clamp(92px, 12vw, 150px);
+  --box-bottom-top-height: clamp(4px, 0.8vw, 8px);
+
+  --ribbon-loop-size: clamp(38px, 4.2vw, 64px);
+  --ribbon-loop-thick: clamp(8px, 1.1vw, 12px);
+  --ribbon-left-width: clamp(12px, 1.4vw, 18px);
+  --ribbon-left-top-gap: clamp(10px, 1.8vw, 20px);
+  --ribbon-center-border: clamp(5px, .9vw, 8px);
+
+  --card-width: clamp(160px, 20vw, 260px);
+  --card-font: clamp(13px, 1.7vw, 18px);
+  --card-line: clamp(18px, 2.4vw, 26px);
+
+  --anim: .35s ease-in-out;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui;
+  background:#f7f7fb;
+  display:grid;
+  place-items:start center;
+}
+
+.stage{
+  width:min(100%,1400px);
+  margin:40px auto;
+}
+
+.title{
+  text-align:center;
+  font-size:clamp(18px,3vw,36px);
+  margin-bottom:24px;
+}
+
+.gifts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:28px;
+  justify-items:center;
+}
+
+.gift{
+  position:relative;
+  width:var(--gift-width);
+  height:var(--gift-height);
+  cursor:pointer;
+}
+
+.ribbons{
+  display:flex;
+  gap:12px;
+}
+
+.ribbon{
+  width:var(--ribbon-loop-size);
+  height:var(--ribbon-loop-size);
+}
+
+.ribbon.left{border-radius:100% 100% 0 100%}
+.ribbon.right{border-radius:100% 100% 100% 0}
+
+.gift_top{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:margin-top var(--anim);
+}
+
+.gift_box_top{
+  width:var(--box-top-width);
+  height:var(--box-top-height);
+  background:var(--c-top);
+}
+
+.gift_ribbon_left{
+  position:absolute;
+  left:20px;
+  top:40px;
+  width:var(--ribbon-left-width);
+  height:60px;
+  background:var(--c-ribbon);
+  transition:all var(--anim);
+}
+
+.gift_bottom{
+  position:absolute;
+  top:60px;
+  left:50%;
+  transform:translateX(-50%);
+  transition:margin-top var(--anim);
+  overflow:hidden;
+}
+
+.gift_box_bottom_top{
+  width:var(--box-bottom-width);
+  height:var(--box-bottom-top-height);
+  background:var(--c-primary-dark);
+}
+
+.gift_box_bottom{
+  width:var(--box-bottom-width);
+  height:var(--box-bottom-height);
+  background:var(--c-primary);
+}
+
+.gift_ribbon_center{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  height:100%;
+  width:2px;
+  background:var(--c-ribbon-dark);
+  border-left:var(--ribbon-center-border) solid var(--c-ribbon);
+  border-right:var(--ribbon-center-border) solid var(--c-ribbon);
+  transition:all var(--anim);
+}
+
+/* ✅ MENSAJE CORREGIDO (SOLO ESTO) */
+.giftcard{
+  position:absolute;
+  left:50%;
+  top:calc(-1 * clamp(12px, 2vw, 24px));
+  transform:translateX(-50%) translateY(10px) scale(.96);
+  width:var(--card-width);
+  padding:14px 16px;
+  background:#fff;
+  border-radius:10px;
+  font-size:var(--card-font);
+  line-height:var(--card-line);
+  text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+  opacity:0;
+  visibility:hidden;
+  z-index:-1;
+  transition:opacity var(--anim), transform var(--anim), visibility 0s linear .35s, z-index 0s linear .35s;
+}
+
+/* SOLO CLICK */
+.gift.open .gift_top{margin-top:-120px}
+.gift.open .gift_bottom{margin-top:70px}
+.gift.open .giftcard{
+  opacity:1;
+  visibility:visible;
+  z-index:10;
+  transform:translateX(-50%) translateY(0) scale(1);
+  transition:opacity var(--anim), transform var(--anim);
+}
+
+/* 🎨 COLORES ORIGINALES */
+#gift_1{
+  --c-primary:#f3b6c6;
+  --c-primary-dark:#e39ab0;
+  --c-top:#f6c1d1;
+  --c-ribbon:#e6c06e;
+  --c-ribbon-dark:#c9a24d;
+}
+#gift_1 .ribbon{box-shadow:0 0 0 var(--ribbon-loop-thick) var(--c-ribbon-dark) inset}
+
+#gift_2{
+  --c-primary:#c67182;
+  --c-primary-dark:#8f3645;
+  --c-top:#d98998;
+  --c-ribbon:#f2c7d1;
+  --c-ribbon-dark:#d9a7b4;
+}
+#gift_2 .ribbon{box-shadow:0 0 0 var(--ribbon-loop-thick) var(--c-ribbon-dark) inset}
+
+#gift_3{
+  --c-primary:#ffb7a5;
+  --c-primary-dark:#f18a73;
+  --c-top:#ffc6b8;
+  --c-ribbon:#ff6f61;
+  --c-ribbon-dark:#e5574a;
+}
+#gift_3 .ribbon{box-shadow:0 0 0 var(--ribbon-loop-thick) var(--c-ribbon-dark) inset}
+</style>
+</head>
+
+<body>
+<main class="stage">
+<h1 class="title">Un detalle para ti, doñita 🫶💖</h1>
+
+<section class="gifts">
+  <article class="gift" id="gift_1">
+    <div class="giftcard">Sigue brillando doñita✨.</div>
+    <div class="gift_top">
+      <div class="ribbons">
+        <div class="ribbon left"></div>
+        <div class="ribbon right"></div>
+      </div>
+      <div class="gift_box_top"></div>
+      <div class="gift_ribbon_left"></div>
+    </div>
+    <div class="gift_bottom">
+      <div class="gift_ribbon_center"></div>
+      <div class="gift_box_bottom_top"></div>
+      <div class="gift_box_bottom"></div>
+    </div>
+  </article>
+
+  <article class="gift" id="gift_2">
+    <div class="giftcard">Compartir contigo siempre es lindo😊.</div>
+    <div class="gift_top">
+      <div class="ribbons">
+        <div class="ribbon left"></div>
+        <div class="ribbon right"></div>
+      </div>
+      <div class="gift_box_top"></div>
+      <div class="gift_ribbon_left"></div>
+    </div>
+    <div class="gift_bottom">
+      <div class="gift_ribbon_center"></div>
+      <div class="gift_box_bottom_top"></div>
+      <div class="gift_box_bottom"></div>
+    </div>
+  </article>
+
+  <article class="gift" id="gift_3">
+    <div class="giftcard">Paso a paso, todo va mejor😁.</div>
+    <div class="gift_top">
+      <div class="ribbons">
+        <div class="ribbon left"></div>
+        <div class="ribbon right"></div>
+      </div>
+      <div class="gift_box_top"></div>
+      <div class="gift_ribbon_left"></div>
+    </div>
+    <div class="gift_bottom">
+      <div class="gift_ribbon_center"></div>
+      <div class="gift_box_bottom_top"></div>
+      <div class="gift_box_bottom"></div>
+    </div>
+  </article>
+</section>
+</main>
+
+<script>
+const gifts=document.querySelectorAll('.gift');
+gifts.forEach(g=>{
+  g.addEventListener('click',()=>{
+    const abierta=g.classList.contains('open');
+    gifts.forEach(x=>x.classList.remove('open'));
+    if(!abierta) g.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
